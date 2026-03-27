@@ -1,0 +1,49 @@
+{
+  "AAMkADI1YjFmMDAzLTFjMzUtNDE5Yy1iNTFlLTUyYzE3MzBlYmEyZQBGAAAAAACEi6WktVvZTKsGopdJlrbdBwA9JGOo7dmRQ6C-zkjyw9muAAAAAAEMAAA9JGOo7dmRQ6C-zkjyw9muAADtJBMaAAA=": {
+    "emailId": "AAMkADI1YjFmMDAzLTFjMzUtNDE5Yy1iNTFlLTUyYzE3MzBlYmEyZQBGAAAAAACEi6WktVvZTKsGopdJlrbdBwA9JGOo7dmRQ6C-zkjyw9muAAAAAAEMAAA9JGOo7dmRQ6C-zkjyw9muAADtJBMaAAA=",
+    "sourceThreadId": "AAQkADI1YjFmMDAzLTFjMzUtNDE5Yy1iNTFlLTUyYzE3MzBlYmEyZQAQAEQtaa-E3gVJgM5T7I-d5kU=",
+    "generatedAt": "2026-03-27T00:01:29.303Z",
+    "scope": "latest",
+    "status": "ready_for_review",
+    "approvedBrainUpdatesUsed": 0,
+    "prioritySignal": "high",
+    "responseLikelyNeeded": true,
+    "schedulingSignal": false,
+    "shortReasoning": "The email contains important onboarding documents that require review and signature, necessitating a timely response.",
+    "suggestedActions": [
+      {
+        "id": "action_1",
+        "label": "Review the onboarding documents",
+        "dismissed": false
+      },
+      {
+        "id": "action_2",
+        "label": "Sign the required documents",
+        "dismissed": false
+      },
+      {
+        "id": "action_3",
+        "label": "Send completed copies back to Anne",
+        "dismissed": false
+      }
+    ],
+    "suggestedFollowUps": [
+      {
+        "id": "followup_1",
+        "title": "Confirm Document Submission",
+        "dueSuggestion": "1 day",
+        "prioritySuggestion": "high",
+        "notesSuggestion": "Ensure documents are sent back promptly after review.",
+        "dismissed": false
+      },
+      {
+        "id": "followup_2",
+        "title": "Check for Additional Onboarding Steps",
+        "dueSuggestion": "3 days",
+        "prioritySuggestion": "medium",
+        "notesSuggestion": "Follow up if there are any further onboarding requirements.",
+        "dismissed": false
+      }
+    ]
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "latest": {
+    "generatedAt": "2026-03-26T23:09:53.745Z",
+    "dayKey": "2026-03-26",
+    "type": "automatic",
+    "status": "ready_for_review",
+    "summary": "```json\n{\n  \"summary\": {\n    \"Today's Key Emails / Important Developments\": [\n      \"Received 10 unread emails in the inbox.\",\n      \"Key emails include meeting scheduling with Edwin Quinteros and onboarding documents for a new team member.\"\n    ],\n    \"Calendar Summary\": [\n      \"Completed 0 calendar items today.\",\n      \"Upcoming calendar items: None noted.\"\n    ],\n    \"Follow-Ups Created / Outstanding\": [\n      \"Follow-ups created today: 0.\",\n      \"Outstanding follow-ups: 0.\",\n      \"Open follow-ups: 0.\",\n      \"Overdue follow-ups: 0.\",\n      \"Due today: 0.\",\n      \"Due in the next 24 hours: 0.\",\n      \"Stale no-due follow-ups: 0.\"\n    ],\n    \"Open Loops Still Needing Attention\": [\n      \"No open loops needing attention.\"\n    ],\n    \"Brain Update Candidates\": [],\n    \"Suggested Starting Priorities for Tomorrow\": [\n      \"Review and respond to unread emails.\",\n      \"Prepare for upcoming meetings and follow-ups.\"\n    ]\n  },\n  \"brainUpdateCandidates\": []\n}\n```",
+    "brainUpdateCandidates": [],
+    "approvedBrainUpdatesUsed": 0,
+    "sourceCounts": {
+      "inbox": 14,
+      "replies": 6,
+      "calendar": 4,
+      "openLoops": 11
+    },
+    "followUpCounts": {
+      "total": 0,
+      "open": 0,
+      "done": 0,
+      "overdue": 0,
+      "dueToday": 0,
+      "noDueDate": 0,
+      "createdToday": 0
+    },
+    "inboxCounts": {
+      "all": 14,
+      "unread": 14,
+      "needsAttention": 13,
+      "awaitingMe": 11
+    },
+    "calendarCounts": {
+      "totalToday": 4,
+      "completedToday": 4,
+      "upcomingToday": 0,
+      "remainingToday": 0
+    },
+    "dueCounts": {
+      "overdue": 0,
+      "dueToday": 0,
+      "dueNext24h": 0,
+      "dueNext3Days": 0
+    },
+    "reminderCounts": {
+      "dueNow": 0,
+      "upcoming24h": 0,
+      "upcoming3Days": 0,
+      "dismissed": 0
+    }
+  },
+  "automaticRunDays": [
+    "2026-03-24",
+    "2026-03-26"
+  ]
+}

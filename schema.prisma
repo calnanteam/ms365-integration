@@ -1,0 +1,259 @@
+// Prisma schema — Communications Operating System
+// MS365 / Microsoft Graph inbox integration
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ─────────────────────────────────────────────
+// MAILBOX CONNECTIONS
+// ─────────────────────────────────────────────
+
+model MailboxConnection {
+  id                      String    @id @default(cuid())
+  provider                String    // "microsoft"
+  emailAddress            String    @unique
+  providerUserId          String    // OID from Microsoft token
+  tenantId                String    // Microsoft tenant ID
+  scopesGranted           String[]  // e.g. ["Mail.Read", "Mail.Send", ...]
+  refreshTokenEncrypted   String    // AES-256-GCM encrypted
+  tokenStatus             TokenStatus @default(ACTIVE)
+  connectedAt             DateTime  @default(now())
+  lastRefreshedAt         DateTime?
+  subscriptionId          String?   // Graph change notification subscription ID
+  subscriptionExpiration  DateTime? // Graph subscriptions expire; must renew
+  isActive                Boolean   @default(true)
+  createdAt               DateTime  @default(now())
+  updatedAt               DateTime  @updatedAt
+
+  messages        InboundMessage[]
+  auditLogs       AuditLog[]
+
+  @@index([emailAddress])
+  @@index([isActive])
+}
+
+enum TokenStatus {
+  ACTIVE
+  EXPIRED
+  REVOKED
+  REFRESH_FAILED
+}
+
+// ─────────────────────────────────────────────
+// INBOUND MESSAGES
+// ─────────────────────────────────────────────
+
+model InboundMessage {
+  id                    String          @id @default(cuid())
+  mailboxConnectionId   String
+  mailbox               MailboxConnection @relation(fields: [mailboxConnectionId], references: [id])
+
+  // External identifiers
+  sourceSystem          String          // "microsoft_graph"
+  externalMessageId     String          @unique  // Graph message ID
+  externalThreadId      String?         // conversationId in Graph
+  internetMessageId     String?         // RFC 2822 Message-ID header
+
+  // Sender / recipients
+  senderName            String?
+  senderEmail           String
+  recipients            Json            // [{ name, email, type: "to"|"cc"|"bcc" }]
+
+  // Content
+  subject               String?
+  bodyClean             String          // HTML stripped, normalized
+  bodyPreview           String?         // First 255 chars
+  receivedAt            DateTime
+  hasAttachments        Boolean         @default(false)
+  attachmentFlags       Json?           // [{ name, mimeType, sizeBytes, riskFlag }]
+
+  // Classification
+  urgency               Urgency         @default(NORMAL)
+  category              MessageCategory @default(UNKNOWN)
+  actionRequired        ActionRequired  @default(RESPONSE_REQUIRED)
+  riskFlags             RiskFlag[]
+  confidenceScore       Float?          // 0.0 – 1.0; low confidence = needs review
+  needsContext          Boolean         @default(false)
+  classifiedAt          DateTime?
+
+  // State machine
+  state                 MessageState    @default(NEW)
+  assignedTo            String?         // e.g. "matt"
+  deferredUntil         DateTime?
+  escalationNote        String?
+
+  // Drafts
+  latestDraftId         String?
+  approvalRequired      Boolean         @default(true)
+
+  // Audit
+  auditLogRef           String?
+  createdAt             DateTime        @default(now())
+  updatedAt             DateTime        @updatedAt
+
+  drafts        OutboundDraft[]
+  auditLogs     AuditLog[]
+
+  @@index([mailboxConnectionId])
+  @@index([externalThreadId])
+  @@index([state])
+  @@index([urgency])
+  @@index([receivedAt])
+}
+
+// ─────────────────────────────────────────────
+// ENUMS — Classification
+// ─────────────────────────────────────────────
+
+enum Urgency {
+  URGENT
+  NORMAL
+  LOW
+  NOISE
+}
+
+enum MessageCategory {
+  TENANT_INQUIRY
+  TENANT_ACTIVE
+  TENANT_DISPUTE
+  TENANT_EVICTION
+  INVESTOR_LP
+  LENDER_FINANCE
+  INTERNAL
+  VENDOR_CONTRACTOR
+  LEGAL_REGULATORY
+  ACCOUNTING_BANKING
+  PERSONAL_EXECUTIVE
+  UNKNOWN
+}
+
+enum ActionRequired {
+  RESPONSE_REQUIRED
+  DECISION_REQUIRED
+  FYI_ONLY
+  NO_ACTION
+}
+
+enum RiskFlag {
+  LEGAL_REGULATORY
+  LENDER_FINANCING
+  INVESTOR_CAPITAL_RAISING
+  TENANT_DISPUTE_EVICTION
+  ACCOUNTING_BANKING
+  SENSITIVE_PERSONAL_ID
+  SIGNED_DOCUMENT_FORMAL_NOTICE
+  UNKNOWN_NEEDS_REVIEW
+}
+
+// ─────────────────────────────────────────────
+// MESSAGE STATE MACHINE
+// ─────────────────────────────────────────────
+
+enum MessageState {
+  NEW
+  IN_REVIEW
+  DRAFT_READY
+  AWAITING_APPROVAL
+  APPROVED
+  SENT
+  DEFERRED
+  ESCALATED
+  CLOSED
+}
+
+// ─────────────────────────────────────────────
+// OUTBOUND DRAFTS
+// ─────────────────────────────────────────────
+
+model OutboundDraft {
+  id                  String        @id @default(cuid())
+  inboundMessageId    String
+  message             InboundMessage @relation(fields: [inboundMessageId], references: [id])
+
+  // Draft content
+  toRecipients        Json          // [{ name, email }]
+  ccRecipients        Json?
+  subject             String
+  bodyText            String
+  draftPolicy         DraftPolicy
+  draftHash           String        // SHA-256 of bodyText; must match at send time
+
+  // Graph draft
+  graphDraftId        String?       // ID of draft saved in Graph (not yet sent)
+
+  // Approval state
+  approvedAt          DateTime?
+  approvedByHash      String?       // Hash at time of approval — must match draftHash
+  sentAt              DateTime?
+  graphSentMessageId  String?
+
+  // Versioning
+  version             Int           @default(1)
+  supersededBy        String?       // ID of newer draft if revised
+
+  createdAt           DateTime      @default(now())
+  updatedAt           DateTime      @updatedAt
+
+  auditLogs   AuditLog[]
+
+  @@index([inboundMessageId])
+}
+
+enum DraftPolicy {
+  NO_DRAFT
+  ACKNOWLEDGE_ONLY
+  CLARIFYING_REPLY
+  INTERNAL_FORWARD
+  FULL_REPLY
+  ESCALATE_ONLY
+}
+
+// ─────────────────────────────────────────────
+// AUDIT LOG
+// ─────────────────────────────────────────────
+
+model AuditLog {
+  id                    String    @id @default(cuid())
+  mailboxConnectionId   String?
+  inboundMessageId      String?
+  outboundDraftId       String?
+
+  action                String    // e.g. "message.ingested", "draft.generated", "draft.approved", "message.sent"
+  actor                 String    // "system" | "matt" | "reeve"
+  detail                Json?     // Additional context — never include sensitive data here
+  timestamp             DateTime  @default(now())
+
+  mailbox     MailboxConnection? @relation(fields: [mailboxConnectionId], references: [id])
+  message     InboundMessage?    @relation(fields: [inboundMessageId], references: [id])
+  draft       OutboundDraft?     @relation(fields: [outboundDraftId], references: [id])
+
+  @@index([inboundMessageId])
+  @@index([outboundDraftId])
+  @@index([timestamp])
+}
+
+// ─────────────────────────────────────────────
+// GRAPH SUBSCRIPTIONS (change notifications)
+// ─────────────────────────────────────────────
+
+model GraphSubscription {
+  id                  String    @id @default(cuid())
+  mailboxConnectionId String
+  subscriptionId      String    @unique  // Graph subscription ID
+  resource            String    // e.g. "users/{id}/messages"
+  changeTypes         String[]  // ["created"]
+  expiresAt           DateTime
+  lastRenewedAt       DateTime?
+  isActive            Boolean   @default(true)
+  createdAt           DateTime  @default(now())
+  updatedAt           DateTime  @updatedAt
+
+  @@index([mailboxConnectionId])
+  @@index([expiresAt])
+}

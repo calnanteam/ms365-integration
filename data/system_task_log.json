@@ -1,0 +1,22 @@
+[
+  {
+    "id": "stl_1774639403888_23b36d",
+    "timestamp": "2026-03-27T19:23:23.888Z",
+    "userInstruction": "create a BNI folder and filter emails with \"BNI\" in subject",
+    "task": {
+      "type": "CREATE_RULE",
+      "moveToFolder": "BNI",
+      "subjectContains": [
+        "bni"
+      ]
+    },
+    "outcome": {
+      "folderCreated": true,
+      "folderAlreadyExisted": false,
+      "folderId": "AAMkADI1YjFmMDAzLTFjMzUtNDE5Yy1iNTFlLTUyYzE3MzBlYmEyZQAuAAAAAACEi6WktVvZTKsGopdJlrbdAQA9JGOo7dmRQ6C-zkjyw9muAADtv1uHAAA=",
+      "ruleCreated": false,
+      "ruleAlreadyExisted": false,
+      "error": "Access is denied. Check credentials and try again."
+    }
+  }
+]

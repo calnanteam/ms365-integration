@@ -1,0 +1,48 @@
+{
+  "latest": {
+    "generatedAt": "2026-03-25T01:59:00.144Z",
+    "dayKey": "2026-03-24",
+    "type": "manual",
+    "status": "ready_for_review",
+    "briefing": "Today's Schedule Snapshot:\n- 10:00 AM: Calnan Real Estate Group Realtor Webinar (Zoom)\n- 10:30 AM: Calnan Real Estate Group Landlord Realtor (Zoom)\n- 12:30 PM: Data Room Review & Partner Meeting (Zoom)\n- 2:30 PM: Restaurant Meet and Greet\n\nNeeds Attention Inbox Snapshot:\n- Unread: 38\n- Needs Attention: 39\n- Awaiting Me: 31\n- Stale Unread: None noted.\n\nFollow-Ups Requiring Attention:\n- Open: 0\n- Overdue: 0\n- Due Today: 0\n- Due Next 24h: 0\n- Stale No-Due: 0\n\nSuggested Priorities for Today:\n- Handle 31 inbox items awaiting your reply/decision.\n- Triage the top 5 inbox items needing attention.\n\nHelpful Brain Reminders / Context:\n- None noted.",
+    "approvedBrainUpdatesUsed": 0,
+    "sourceCounts": {
+      "priorityEmails": 8,
+      "calendar": 4,
+      "openLoops": 31
+    },
+    "followUpCounts": {
+      "total": 0,
+      "open": 0,
+      "done": 0,
+      "overdue": 0,
+      "dueToday": 0,
+      "noDueDate": 0,
+      "createdToday": 0
+    },
+    "inboxCounts": {
+      "all": 40,
+      "unread": 38,
+      "needsAttention": 39,
+      "awaitingMe": 31
+    },
+    "calendarCounts": {
+      "totalToday": 4,
+      "completedToday": 4,
+      "upcomingToday": 0,
+      "remainingToday": 0
+    },
+    "dueCounts": {
+      "overdue": 0,
+      "dueToday": 0,
+      "dueNext24h": 0,
+      "dueNext3Days": 0
+    },
+    "reminderCounts": {
+      "dueNow": 0,
+      "upcoming24h": 0,
+      "upcoming3Days": 0,
+      "dismissed": 0
+    }
+  }
+}
